@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheetdiff"
+version = "0.1.0"
+description = "Semantic diff for Excel (.xlsx) workbooks: cell-level changes, key-aligned row diff, formulas, HTML report and git diff integration. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "sheetdiff contributors" }]
+keywords = ["excel", "xlsx", "diff", "spreadsheet", "git", "cli", "ooxml", "report"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/kamicuir/sheetdiff"
+Source = "https://github.com/kamicuir/sheetdiff"
+Issues = "https://github.com/kamicuir/sheetdiff/issues"
+Changelog = "https://github.com/kamicuir/sheetdiff/releases"
+
+[project.scripts]
+sheetdiff = "sheetdiff.cli:main"
+
+[tool.setuptools]
+packages = ["sheetdiff"]
