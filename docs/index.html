@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="sheetdiff">
+<title>sheetdiff report: examples/before.xlsx → examples/after.xlsx</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #4f46e5;
+  --add-bg: #dcfce7; --add-line: #86efac; --add-ink: #166534;
+  --del-bg: #fee2e2; --del-line: #fca5a5; --del-ink: #991b1b;
+  --mod-bg: #fef3c7; --mod-line: #fcd34d; --mod-ink: #92400e;
+  --fx: #6d28d9;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.hero { background: linear-gradient(135deg, #0b1220 0%, #1e293b 60%, #312e81 100%); color: #e2e8f0; padding: 34px 24px 30px; }
+.hero-inner { max-width: 1180px; margin: 0 auto; }
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; font-size: 15px; color: #f8fafc; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #818cf8, #22d3ee); display: grid; place-items: center; color: #0b1220; font-weight: 800; font-family: var(--mono); font-size: 15px; }
+.brand span { color: #94a3b8; font-weight: 500; }
+.topnote { color: #94a3b8; font-size: 13px; }
+h1.files { margin: 0 0 10px; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.25; font-weight: 700; color: #f8fafc; word-break: break-word; }
+h1.files code { font-family: var(--mono); font-size: .86em; font-weight: 600; background: rgba(148,163,184,.16); padding: 3px 9px; border-radius: 8px; color: #e0e7ff; }
+h1.files .arrow { color: #67e8f9; padding: 0 6px; }
+.verdict { margin: 0 0 22px; font-size: 14px; color: #cbd5e1; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.warn { background: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,.18); }
+.dot.ok { background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.stat { background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.22); border-radius: 12px; padding: 12px 14px; }
+.stat .num { display: block; font-size: 24px; font-weight: 700; color: #f8fafc; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .lbl { display: block; margin-top: 4px; font-size: 12px; color: #94a3b8; letter-spacing: .02em; }
+.stat.zero .num { color: #64748b; }
+.stat.hot { border-color: rgba(251,191,36,.45); }
+.stat.hot .num { color: #fde68a; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 40px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 2px 0 18px; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(15,23,42,.12); }
+.sw.mod { background: var(--mod-bg); border-color: var(--mod-line); }
+.sw.add { background: var(--add-bg); border-color: var(--add-line); }
+.sw.del { background: var(--del-bg); border-color: var(--del-line); }
+.sw.fx { background: #ede9fe; border-color: #c4b5fd; }
+.legend .spacer { flex: 1; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav a { text-decoration: none; color: #334155; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+.nav a:hover { border-color: var(--accent); color: var(--accent); }
+.nav a .cnt { color: var(--muted); font-weight: 500; margin-left: 4px; }
+section.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -18px rgba(15,23,42,.25); margin: 0 0 22px; overflow: hidden; scroll-margin-top: 14px; }
+.sheet-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.sheet-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+.sheet-title h2 { margin: 0; font-size: 19px; font-weight: 700; word-break: break-word; }
+.badge { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; }
+.badge.modified, .badge.renamed { background: var(--mod-bg); color: var(--mod-ink); border-color: var(--mod-line); }
+.badge.added { background: var(--add-bg); color: var(--add-ink); border-color: var(--add-line); }
+.badge.removed { background: var(--del-bg); color: var(--del-ink); border-color: var(--del-line); }
+.badge.unchanged { background: #f1f5f9; color: var(--muted); border-color: var(--line); }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+.meta code { font-family: var(--mono); background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-size: 12px; color: #334155; }
+.meta .sep { padding: 0 5px; color: var(--line-strong); }
+.table-wrap { overflow-x: auto; padding: 4px 0 2px; }
+table.grid { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+table.grid th, table.grid td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 6px 10px; vertical-align: top; text-align: left; }
+table.grid th:last-child, table.grid td:last-child { border-right: none; }
+table.grid thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; font-weight: 600; color: #334155; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+table.grid thead th .col-letter { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 600; margin-right: 6px; }
+table.grid thead th .col-name { font-weight: 700; }
+table.grid th.rowno { width: 1%; min-width: 52px; white-space: nowrap; background: #f8fafc; color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 600; text-align: right; border-right: 1px solid var(--line-strong); }
+table.grid td { min-width: 84px; max-width: 380px; overflow-wrap: anywhere; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+table.grid td.num { text-align: right; }
+table.grid td.empty { background: repeating-linear-gradient(135deg, #fafbfc, #fafbfc 5px, #f3f5f8 5px, #f3f5f8 10px); }
+.fx { font-family: var(--mono); font-size: 12.5px; color: var(--fx); background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 5px; padding: 0 4px; white-space: pre-wrap; }
+.derived { color: var(--muted); font-style: italic; }
+.val-old { display: block; font-size: 11.5px; color: var(--del-ink); margin-top: 2px; }
+.val-old::before { content: "was "; color: #b91c1c; opacity: .75; }
+.cell-modified { background: var(--mod-bg); box-shadow: inset 0 0 0 1px var(--mod-line); }
+.cell-added, tr.row-added td { background: var(--add-bg); box-shadow: inset 0 0 0 1px rgba(134,239,172,.55); }
+.cell-removed, tr.row-removed td { background: var(--del-bg); box-shadow: inset 0 0 0 1px rgba(252,165,165,.6); }
+tr.row-added th.rowno { color: var(--add-ink); background: #f0fdf4; }
+tr.row-removed th.rowno { color: var(--del-ink); background: #fef2f2; }
+tr.row-modified th.rowno { color: var(--mod-ink); background: #fffbeb; font-weight: 700; }
+tr.row-removed td .fx, tr.row-added td .fx { background: rgba(255,255,255,.65); }
+tr.sep td { background: #f8fafc; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; padding: 6px 12px; }
+tr.gap td { background: #fafbfc; color: var(--line-strong); text-align: center; padding: 2px; letter-spacing: .3em; }
+.note { padding: 10px 20px 14px; color: var(--muted); font-size: 12.5px; margin: 0; }
+.empty-state { background: var(--panel); border: 1px dashed var(--line-strong); border-radius: 16px; padding: 28px 22px; text-align: center; color: var(--muted); }
+.empty-state strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+details.unchanged { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; color: var(--muted); font-size: 13px; }
+details.unchanged summary { cursor: pointer; font-weight: 600; color: #334155; }
+details.unchanged .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+details.unchanged .chips span { background: #f1f5f9; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-family: var(--mono); font-size: 12px; color: #475569; }
+footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 34px; color: var(--muted); font-size: 12.5px; }
+footer code { font-family: var(--mono); color: #475569; }
+@media print {
+  body { background: #fff; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section.sheet { break-inside: avoid; box-shadow: none; }
+  .legend .nav { display: none; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 24px 16px 22px; }
+  main { padding: 16px 12px 30px; }
+  .sheet-head { padding: 14px 14px 12px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<div class="topline"><div class="brand"><span class="logo">Δ</span>sheetdiff <span>/ report</span></div><div class="topnote">Semantic Excel diff · self-contained HTML</div></div>
+<h1 class="files"><code>examples/before.xlsx</code><span class="arrow">→</span><code>examples/after.xlsx</code></h1>
+<p class="verdict"><span class="dot warn"></span> Differences found in 4 of 5 sheets.</p>
+<div class="stats">
+<div class="stat hot"><span class="num">8</span><span class="lbl">cells modified</span></div>
+<div class="stat hot"><span class="num">6</span><span class="lbl">cells added</span></div>
+<div class="stat zero"><span class="num">0</span><span class="lbl">cells removed</span></div>
+<div class="stat hot"><span class="num">1</span><span class="lbl">formulas changed</span></div>
+<div class="stat hot"><span class="num">1</span><span class="lbl">rows added</span></div>
+<div class="stat hot"><span class="num">1</span><span class="lbl">rows removed</span></div>
+</div>
+</div></header>
+<main>
+<div class="legend">
+<span><i class="sw mod"></i>modified</span>
+<span><i class="sw add"></i>added</span>
+<span><i class="sw del"></i>removed</span>
+<span><i class="sw fx"></i>formula</span>
+<span class="spacer"></span><nav class="nav">
+<a href="#sheet-1">Orders<span class="cnt">8</span></a>
+<a href="#sheet-2">Summary<span class="cnt">2</span></a>
+<a href="#sheet-3">Notes<span class="cnt">renamed</span></a>
+<a href="#sheet-4">Changelog<span class="cnt">6</span></a>
+</nav>
+</div>
+<section class="sheet" id="sheet-1"><div class="sheet-head"><div class="sheet-title"><h2>Orders</h2><span class="badge modified">modified</span></div><p class="meta">Rows matched by key column <code>A</code> (<code>id</code>)<span class="sep">|</span>6 cells modified · 1 formula changed · 1 row added · 1 row removed</p></div><div class="table-wrap"><table class="grid"><thead><tr><th class="rowno" scope="col">#</th><th scope="col"><span class="col-letter">A</span><span class="col-name">id</span></th><th scope="col"><span class="col-letter">B</span><span class="col-name">customer</span></th><th scope="col"><span class="col-letter">C</span><span class="col-name">product</span></th><th scope="col"><span class="col-letter">D</span><span class="col-name">qty</span></th><th scope="col"><span class="col-letter">E</span><span class="col-name">unit_price</span></th><th scope="col"><span class="col-letter">F</span><span class="col-name">total</span></th><th scope="col"><span class="col-letter">G</span><span class="col-name">status</span></th><th scope="col"><span class="col-letter">H</span><span class="col-name">order_date</span></th></tr></thead><tbody><tr class="row-modified"><th class="rowno">2</th><td class="cell num">1041</td><td class="cell">Acme Corp</td><td class="cell">Widget Pro</td><td class="cell changed cell-modified"><span class="val-new">15</span><span class="val-old">12</span></td><td class="cell num">49.9</td><td class="cell"><span class="fx">=D2*E2</span></td><td class="cell">paid</td><td class="cell num">2026-11-02</td></tr><tr class="row-modified"><th class="rowno">3</th><td class="cell num">1042</td><td class="cell">Globex</td><td class="cell">Widget Pro</td><td class="cell num">5</td><td class="cell num">49.9</td><td class="cell"><span class="fx">=D3*E3</span></td><td class="cell changed cell-modified"><span class="val-new">shipped</span><span class="val-old">paid</span></td><td class="cell num">2026-11-05</td></tr><tr class="row-modified"><th class="rowno">5</th><td class="cell num">1045</td><td class="cell">Stark Industries</td><td class="cell">Widget Pro</td><td class="cell changed cell-modified"><span class="val-new">25</span><span class="val-old">30</span></td><td class="cell changed cell-modified"><span class="val-new">45</span><span class="val-old">47</span></td><td class="cell changed cell-modified"><span class="val-new"><span class="fx">=D5*E5*0.95</span></span><span class="val-old"><span class="fx">=D6*E6</span></span></td><td class="cell changed cell-modified"><span class="val-new">paid</span><span class="val-old">pending</span></td><td class="cell num">2026-11-15</td></tr><tr class="row-added"><th class="rowno">+7</th><td class="cell num cell-added">1047</td><td class="cell cell-added">Northwind Traders</td><td class="cell cell-added">Sensor Kit</td><td class="cell num cell-added">4</td><td class="cell num cell-added">125</td><td class="cell cell-added"><span class="fx">=D7*E7</span></td><td class="cell cell-added">pending</td><td class="cell num cell-added">2026-11-22</td></tr><tr class="sep"><td colspan="9">Removed rows (present only in the old file)</td></tr><tr class="row-removed"><th class="rowno">−4</th><td class="cell num cell-removed">1043</td><td class="cell cell-removed">Initech</td><td class="cell cell-removed">Gadget Mini</td><td class="cell num cell-removed">20</td><td class="cell num cell-removed">19.5</td><td class="cell cell-removed"><span class="fx">=D4*E4</span></td><td class="cell cell-removed">pending</td><td class="cell num cell-removed">2026-11-09</td></tr></tbody></table></div></section>
+<section class="sheet" id="sheet-2"><div class="sheet-head"><div class="sheet-title"><h2>Summary</h2><span class="badge modified">modified</span></div><p class="meta">Compared cell by cell (same coordinates)<span class="sep">|</span>2 cells modified</p></div><div class="table-wrap"><table class="grid"><thead><tr><th class="rowno" scope="col">#</th><th scope="col"><span class="col-letter">A</span><span class="col-name"></span></th><th scope="col"><span class="col-letter">B</span><span class="col-name"></span></th></tr></thead><tbody><tr class="row-modified"><th class="rowno">1</th><td class="cell changed cell-modified"><span class="val-new">Q4 Order Summary (revised)</span><span class="val-old">Q4 Order Summary</span></td><td class="cell empty"></td></tr><tr><th class="rowno">2</th><td class="cell empty"></td><td class="cell empty"></td></tr><tr class="gap"><td colspan="3">⋯</td></tr><tr><th class="rowno">9</th><td class="cell">Prepared by</td><td class="cell">Finance Ops</td></tr><tr class="row-modified"><th class="rowno">10</th><td class="cell">As of</td><td class="cell changed cell-modified"><span class="val-new">2026-11-27</span><span class="val-old">2026-11-20</span></td></tr></tbody></table></div></section>
+<section class="sheet" id="sheet-3"><div class="sheet-head"><div class="sheet-title"><h2>Notes</h2><span class="badge renamed">renamed</span></div><p class="meta">Renamed from <code>Readme</code> · Compared cell by cell (same coordinates)<span class="sep">|</span>Content unchanged</p></div><p class="note">The sheet was renamed and its contents are unchanged.</p></section>
+<section class="sheet" id="sheet-4"><div class="sheet-head"><div class="sheet-title"><h2>Changelog</h2><span class="badge added">added</span></div><p class="meta">6 cells added</p></div><div class="table-wrap"><table class="grid"><thead><tr><th class="rowno" scope="col">#</th><th scope="col"><span class="col-letter">A</span><span class="col-name"></span></th><th scope="col"><span class="col-letter">B</span><span class="col-name"></span></th></tr></thead><tbody><tr><th class="rowno">1</th><td class="cell">version</td><td class="cell">note</td></tr><tr><th class="rowno">2</th><td class="cell">2026-11-27</td><td class="cell">Q4 figures revised</td></tr><tr><th class="rowno">3</th><td class="cell">2026-11-20</td><td class="cell">Initial Q4 draft</td></tr></tbody></table></div></section>
+<details class="unchanged"><summary>1 unchanged sheet</summary><div class="chips">
+<span>Archive</span>
+</div></details>
+</main>
+<footer>Generated by <code>sheetdiff</code> — zero-dependency semantic diff for Excel workbooks. Formatting-only changes are ignored by design.</footer>
+</body>
+</html>
