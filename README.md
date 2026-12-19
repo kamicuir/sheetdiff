@@ -249,10 +249,10 @@ jobs:
   sheetdiff:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install git+https://github.com/kamicuir/sheetdiff.git
@@ -260,7 +260,7 @@ jobs:
         run: |
           git show origin/${{ github.base_ref }}:reports/forecast.xlsx > /tmp/base.xlsx
           sheetdiff /tmp/base.xlsx reports/forecast.xlsx --format html --output sheetdiff-report.html || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sheetdiff-report
           path: sheetdiff-report.html
