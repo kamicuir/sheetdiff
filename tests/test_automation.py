@@ -1,5 +1,6 @@
 import datetime as dt
 import os
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -92,6 +93,7 @@ class AuditHelperTests(unittest.TestCase):
         self.assertEqual(scheduled_audit.parse_unittest_count("Ran 1 test in 0.1s"), 1)
         self.assertEqual(scheduled_audit.parse_unittest_count("no summary"), 0)
 
+    @unittest.skipUnless(hasattr(sys, "stdlib_module_names"), "stdlib_module_names requires Python 3.10+")
     def test_find_nonstdlib_imports(self):
         source = "\n".join(
             [
@@ -106,6 +108,7 @@ class AuditHelperTests(unittest.TestCase):
         )
         self.assertEqual(scheduled_audit.find_nonstdlib_imports(source), ["requests", "yaml"])
 
+    @unittest.skipUnless(hasattr(sys, "stdlib_module_names"), "stdlib_module_names requires Python 3.10+")
     def test_package_has_only_stdlib_imports(self):
         offenders = {}
         for path in sorted((ROOT / "sheetdiff").glob("*.py")):
