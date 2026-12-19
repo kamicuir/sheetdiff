@@ -5,6 +5,7 @@
 **Semantic diff for Excel workbooks — see exactly which cells, formulas and rows changed.**
 
 [![CI](https://github.com/kamicuir/sheetdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/kamicuir/sheetdiff/actions/workflows/ci.yml)
+[![Scheduled audit](https://github.com/kamicuir/sheetdiff/actions/workflows/scheduled-audit.yml/badge.svg)](https://github.com/kamicuir/sheetdiff/actions/workflows/scheduled-audit.yml)
 ![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -295,6 +296,42 @@ Now `git diff`, `git show` and `git log -p` print cell changes instead of `Binar
 
 `--textconv` prints one deterministic line per non-empty cell (`REF: value`), grouped under `[SheetName]` headings. Text is JSON-quoted, booleans are `TRUE`/`FALSE`, formulas are printed as their formula, and array spill cells are omitted because they are derived from the master formula. Because git's diff is line-based, an inserted row appears as shifted lines here; use `sheetdiff old.xlsx new.xlsx` for the key-aligned, human-friendly view.
 
+## Scheduled cloud audit
+
+The repository audits itself in the cloud. A GitHub Actions workflow (`.github/workflows/scheduled-audit.yml`) runs entirely on GitHub-hosted runners — nothing depends on a local machine being switched on or online — and reuses the project's own verification logic:
+
+| Check | What it verifies |
+|---|---|
+| Unit tests | `python -m unittest discover` passes and runs at least 130 tests |
+| README example | the terminal example above matches the real CLI output line for line |
+| Example JSON | the bundled example keeps its regression baseline (5 sheets, 8 cells modified, 1 formula change, 1 row added, 1 row removed, rename and add events) |
+| HTML report | the generated report is self-contained: no `<script>`, no external URLs, diff markers present |
+| textconv | `--textconv` output is deterministic and starts with the expected section |
+| Packaging | `pip wheel` builds a dependency-free wheel that exposes the `sheetdiff` console script |
+| Zero dependencies | `pyproject.toml` declares none and every import in `sheetdiff/` is standard library |
+| Repository metadata | description, homepage, at least 10 topics, MIT license, issues enabled, `main` branch |
+| CI status | the latest `CI` run on `main` is green (a run still in progress is a warning) |
+| Release | a published, non-prerelease release exists |
+| Pages demo | the homepage responds 200 with the expected report and no scripts |
+| README links | every external link resolves and every local asset exists (404/410 fail; 429/5xx are warnings) |
+
+**Cadence.** GitHub cron cannot express "every 72 hours" and month-based expressions drift at month boundaries. The workflow therefore runs a cheap daily check at 02:00 UTC, and `scripts/cadence.py` lets the audit proceed only when at least 60 hours have passed since the last successful *scheduled* run. On daily slots that yields one audit every 3 days. A failed scheduled run does not reset the timer, so the next daily check retries automatically; manual dispatches always run and never shift the schedule.
+
+**Retries.** The audit step makes up to 3 attempts with 15 s / 30 s backoff. Inside an attempt, network calls retry transient errors (network failures, 429, 5xx) with backoff.
+
+**Logs.** Each run writes its log to the Actions run, a Markdown summary to the job summary page, and `report.md` + `report.json` to the `audit-report-<run id>` artifact (kept for 90 days). The report also records a snapshot of stars, forks, open issues, the latest release and the latest CI state.
+
+**Failure alerts.** When a run fails, `scripts/notify_issue.py` opens an issue labelled `audit-alert`, assigned to and mentioning the repository owner, listing the failed checks and the run link; later failures append a comment to the same issue. GitHub's own workflow-failure notification is sent as well. The next passing run comments "Recovered" and closes the issue automatically.
+
+**Running it by hand.**
+
+```bash
+gh workflow run scheduled-audit.yml                         # manual run (cadence bypassed)
+gh workflow run scheduled-audit.yml -f drill_failure=true   # alert drill: injects a failure to verify retries and the issue alert
+```
+
+> Note: GitHub automatically pauses scheduled workflows in repositories that have had no activity for 60 days. This audit is read-only and does not commit, so if the repository stays completely idle for two months, re-enable the schedule from the Actions tab (or push any commit).
+
 ## How it works
 
 ```
@@ -306,6 +343,13 @@ sheetdiff/
 ├── render_html.py  self-contained HTML report
 ├── textconv.py     canonical text form for git
 └── cli.py          argument parsing, exit codes, output routing
+scripts/
+├── cadence.py            3-day cadence gate for scheduled runs
+├── scheduled_audit.py    cloud audit: local regression checks + public footprint checks
+└── notify_issue.py       failure and recovery issue notifications
+.github/workflows/
+├── ci.yml                unit tests on Python 3.9-3.13 and the CLI smoke test
+└── scheduled-audit.yml   cloud scheduled audit (logs, retries, alerts)
 ```
 
 A few details that matter for correctness:
@@ -325,7 +369,7 @@ cd sheetdiff
 python -m unittest discover -v
 ```
 
-- 113 tests cover the reader (dates, shared strings, shared/array formulas, malformed files), the diff engine (positional, key, auto-detection, renames, R1C1 formula comparison), all three renderers, HTML escaping and the CLI exit codes.
+- 130 tests cover the reader (dates, shared strings, shared/array formulas, malformed files), the diff engine (positional, key, auto-detection, renames, R1C1 formula comparison), all three renderers, HTML escaping, the CLI exit codes and the scheduled-audit helpers (cadence decisions, link extraction, import scanning, alert issue bodies).
 - Tests build their own `.xlsx` fixtures in temporary directories; the example workbooks were generated with `openpyxl` and cross-checked with `sheetdiff`.
 - CI runs the suite on Python 3.9–3.13 on Ubuntu, plus Windows and macOS.
 - No build step and no dependencies: clone, run the tests, run `python -m sheetdiff`.

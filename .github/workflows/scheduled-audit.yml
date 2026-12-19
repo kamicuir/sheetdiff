@@ -1,0 +1,111 @@
+name: Scheduled audit
+
+on:
+  schedule:
+    # Daily check at 02:00 UTC. scripts/cadence.py only lets the audit run when
+    # at least 60 hours have passed since the last successful run, which gives
+    # one audit roughly every 3 days without month-boundary cron drift.
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      drill_failure:
+        description: "Inject a failure to verify retries and alerting (drill only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: scheduled-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Cloud audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check 3-day cadence
+        id: cadence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: python scripts/cadence.py
+
+      - name: Run scheduled audit (up to 3 attempts)
+        id: audit
+        if: steps.cadence.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRILL_FAILURE: ${{ inputs.drill_failure }}
+        run: |
+          for attempt in 1 2 3; do
+            echo "::group::Audit attempt ${attempt}/3"
+            set +e
+            if [ "${DRILL_FAILURE}" = "true" ]; then
+              echo "::error::Drill failure injected via workflow_dispatch input"
+              rc=1
+            else
+              python scripts/scheduled_audit.py --report-dir audit-report
+              rc=$?
+            fi
+            set -e
+            echo "::endgroup::"
+            if [ "$rc" -eq 0 ]; then
+              echo "Audit passed on attempt ${attempt}"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 15))
+              echo "::warning::Audit attempt ${attempt} failed (exit ${rc}); retrying in ${delay}s"
+              sleep "${delay}"
+            fi
+          done
+          echo "::error::Scheduled audit failed after 3 attempts"
+          exit 1
+
+      - name: Write job summary
+        if: always() && steps.cadence.outputs.run == 'true'
+        run: |
+          if [ -f audit-report/report.md ]; then
+            cat audit-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## Scheduled audit"
+              echo
+              echo "No report was generated (drill failure or crash before reporting)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload audit report
+        if: always() && steps.cadence.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: audit-report-${{ github.run_id }}
+          path: audit-report/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Notify failure via GitHub issue
+        if: failure() && steps.cadence.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/notify_issue.py --mode failure --report audit-report/report.json --run-url "$RUN_URL"
+
+      - name: Close resolved alert issue
+        if: success() && steps.cadence.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/notify_issue.py --mode recovery --run-url "$RUN_URL"
